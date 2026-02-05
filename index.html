@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Winamax...</title>
+<style>
+  body { background: #0a0e17; color: #e0e6f0; font-family: -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+  .box { text-align: center; }
+  h1 { font-size: 20px; color: #818cf8; margin-bottom: 12px; }
+  p { color: #94a3b8; font-size: 14px; }
+  a { color: #818cf8; text-decoration: underline; cursor: pointer; }
+  .url { background: #1a1f2e; padding: 8px 14px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 12px 0; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Opening Winamax...</h1>
+  <p id="msg">Redirecting to the app.</p>
+  <div class="url" id="wamUrl"></div>
+  <p><a id="manualLink">Click here if it didn't open</a></p>
+</div>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var wamUrl = null;
+  if (params.get('t')) {
+    wamUrl = 'wam://tournament?ttrk=' + params.get('t');
+  } else if (params.get('tbl')) {
+    wamUrl = 'wam://table?tblrk=' + params.get('tbl');
+  }
+  if (wamUrl) {
+    document.getElementById('wamUrl').textContent = wamUrl;
+    document.getElementById('manualLink').href = wamUrl;
+    window.location = wamUrl;
+  } else {
+    document.getElementById('msg').textContent = 'No tournament or table ID provided.';
+    document.getElementById('wamUrl').textContent = 'Usage: ?t=<tournament_id> or ?tbl=<table_id>';
+  }
+</script>
+</body>
+</html>
